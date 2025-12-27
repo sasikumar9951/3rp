@@ -1,0 +1,674 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@font-face {
+  font-family: 'Nulshock';
+  src: url('/3RP TECHNETIUM_final_030725/Fonts/nulshockbd.ttf') format('truetype');
+  font-weight: bold;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Nulshock';
+  src: url('/3RP TECHNETIUM_final_030725/Fonts/Nulshock.otf') format('opentype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Nasalization';
+  src: url('/3RP TECHNETIUM_final_030725/Fonts/nasalization.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Devil Breeze';
+  src: url('/3RP TECHNETIUM_final_030725/Fonts/Devil Breeze.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-inter);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+body {
+  font-family: 'Nasalization', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-weight: 400;
+}
+
+/* Custom font weights for different elements */
+.font-light {
+  font-weight: 300;
+}
+
+.font-normal {
+  font-weight: 400;
+}
+
+.font-medium {
+  font-weight: 500;
+}
+
+.font-semibold {
+  font-weight: 600;
+}
+
+.font-bold {
+  font-weight: 700;
+}
+
+.font-extrabold {
+  font-weight: 800;
+}
+
+/* Custom font family utilities */
+.font-nulshock {
+  font-family: 'Nulshock', sans-serif;
+}
+
+.font-nasalization {
+  font-family: 'Nasalization', sans-serif;
+}
+
+.font-devil-breeze {
+  font-family: 'Devil Breeze', sans-serif;
+}
+
+/* Horizontal scrolling animation for benefits */
+@keyframes scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-scroll {
+  animation: scroll 30s linear infinite;
+}
+
+:root {
+  --radius: 0.625rem;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.2 0.1 250);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.2 0.1 250);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.2 0.1 250);
+  /* Primary color is now the blue #3157A7 */
+  --primary: #3157A7;
+  --primary-foreground: oklch(0.985 0 0);
+  /* Secondary color is now the dark navy #011F5B */
+  --secondary: #011F5B;
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  /* Accent color is now the orange #E65125 */
+  --accent: #E65125;
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: #3157A7;
+  --chart-1: #3157A7;
+  --chart-2: #011F5B;
+  --chart-3: #E65125;
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: #011F5B;
+  --sidebar-primary: #3157A7;
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: #011F5B;
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: #3157A7;
+}
+
+.dark {
+  --background: #011F5B;
+  --foreground: oklch(0.985 0 0);
+  --card: #011F5B;
+  --card-foreground: oklch(0.985 0 0);
+  --popover: #011F5B;
+  --popover-foreground: oklch(0.985 0 0);
+  /* Primary color becomes lighter blue for dark mode */
+  --primary: #3157A7;
+  --primary-foreground: oklch(0.985 0 0);
+  /* Secondary becomes a lighter version for dark mode */
+  --secondary: rgba(49, 87, 167, 0.2);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: rgba(49, 87, 167, 0.2);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: #E65125;
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: rgba(49, 87, 167, 0.2);
+  --input: rgba(49, 87, 167, 0.3);
+  --ring: #3157A7;
+  --chart-1: #3157A7;
+  --chart-2: #E65125;
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: #011F5B;
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: #3157A7;
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: rgba(49, 87, 167, 0.2);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: rgba(49, 87, 167, 0.2);
+  --sidebar-ring: #3157A7;
+}
+
+/* Admin Panel Color Palette - Updated with new brand colors */
+.admin-panel {
+  /* Main color variables for admin panel */
+  --admin-dark-blue: #011F5B;        /* Dark Navy Blue - Primary */
+  --admin-medium-blue: #3157A7;      /* Blue - Secondary */
+  --admin-light-blue: #5277C1;      /* Lighter Blue variation */
+  --admin-very-light-blue: #8AA4D9;  /* Very Light Blue variation */
+  --admin-accent-orange: #E65125;     /* Orange accent color */
+  
+  /* RGB versions for transparency */
+  --admin-dark-blue-rgb: 1, 31, 91;
+  --admin-medium-blue-rgb: 49, 87, 167;
+  --admin-light-blue-rgb: 82, 119, 193;
+  --admin-very-light-blue-rgb: 138, 164, 217;
+  --admin-accent-orange-rgb: 230, 81, 37;
+}
+
+/* Admin Panel Specific Styles */
+.admin-panel .admin-bg-main {
+  background: linear-gradient(135deg, rgba(var(--admin-very-light-blue-rgb), 0.15) 0%, rgba(var(--admin-light-blue-rgb), 0.1) 100%);
+}
+
+.admin-panel .admin-bg-card {
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid rgba(var(--admin-light-blue-rgb), 0.3);
+  box-shadow: 0 4px 16px rgba(var(--admin-light-blue-rgb), 0.15);
+  backdrop-filter: blur(10px);
+}
+
+.admin-panel .admin-bg-form {
+  background: rgba(var(--admin-very-light-blue-rgb), 0.2);
+  border-radius: 6px;
+}
+
+.admin-panel .admin-btn-primary {
+  background: linear-gradient(135deg, var(--admin-dark-blue) 0%, var(--admin-medium-blue) 100%);
+  color: white;
+  border: none;
+  transition: all 0.3s ease;
+  font-weight: 500;
+}
+
+.admin-panel .admin-btn-primary:hover:not(:disabled) {
+  background: linear-gradient(135deg, var(--admin-medium-blue) 0%, var(--admin-dark-blue) 100%);
+  transform: translateY(-1px);
+  box-shadow: 0px 4px 24px rgba(0, 153, 255, 0.4), 0px 8px 32px rgba(92, 127, 255, 0.3), 0px 12px 40px rgba(133, 117, 255, 0.2);
+};
+
+
+.admin-panel .admin-btn-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.admin-panel .admin-btn-secondary {
+  background: linear-gradient(135deg, var(--admin-light-blue) 0%, var(--admin-medium-blue) 100%);
+  color: white;
+  border: none;
+  transition: all 0.3s ease;
+  font-weight: 500;
+}
+
+.admin-panel .admin-btn-secondary:hover:not(:disabled) {
+  background: linear-gradient(135deg, var(--admin-medium-blue) 0%, var(--admin-light-blue) 100%);
+  transform: translateY(-1px);
+  box-shadow: 0px 4px 24px rgba(0, 153, 255, 0.4), 0px 8px 32px rgba(92, 127, 255, 0.3), 0px 12px 40px rgba(133, 117, 255, 0.2);
+}
+
+.admin-panel .admin-input {
+  background: rgba(var(--admin-very-light-blue-rgb), 0.4);
+  border: 1px solid rgba(var(--admin-light-blue-rgb), 0.5);
+  transition: all 0.3s ease;
+}
+
+.admin-panel .admin-input:focus {
+  border-color: var(--admin-medium-blue);
+  box-shadow: 0 0 0 3px rgba(var(--admin-medium-blue-rgb), 0.2);
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.admin-panel .admin-input::placeholder {
+  color: rgba(var(--admin-dark-blue-rgb), 0.6);
+}
+
+/* Admin Panel Sidebar Styles - Global scope for sidebar */
+.admin-sidebar {
+  background: white !important;
+  color: #011F5B !important;
+  box-shadow: 2px 0 10px rgba(1, 31, 91, 0.1);
+  border-right: 1px solid #3157A7 !important;
+}
+
+.admin-sidebar * {
+  color: #011F5B !important;
+}
+
+.admin-sidebar [data-sidebar="sidebar"] {
+  background: white !important;
+  border-right: 1px solid #3157A7 !important;
+}
+
+/* User icon styling for collapsed and expanded states */
+.admin-sidebar [data-sidebar="header"] .flex.items-center > div:first-child {
+  color: white !important;
+}
+
+.admin-sidebar [data-sidebar="header"] .flex.items-center > div:first-child svg {
+  color: white !important;
+}
+
+/* Ensure proper styling in collapsed state */
+.admin-sidebar[data-state="collapsed"] [data-sidebar="header"] {
+  padding: 0.75rem !important;
+  justify-content: center !important;
+}
+
+.admin-sidebar[data-state="collapsed"] [data-sidebar="header"] .flex.items-center {
+  justify-content: center !important;
+  margin: 0 !important;
+  background: transparent !important;
+}
+
+.admin-sidebar[data-state="collapsed"] [data-sidebar="header"] .flex.items-center > div:first-child {
+  background-color: #011F5B !important;
+  box-shadow: 0 2px 8px rgba(1, 31, 91, 0.2) !important;
+}
+
+.admin-sidebar-item {
+  transition: all 0.3s ease;
+  border-radius: 6px;
+  margin: 2px 0;
+}
+
+.admin-sidebar-item:hover {
+  background: rgba(49, 87, 167, 0.15) !important;
+  color: #011F5B !important;
+}
+
+.admin-sidebar-item.active {
+  background: rgba(49, 87, 167, 0.15) !important;
+  color: #011F5B !important;
+  font-weight: 600 !important;
+}
+
+.admin-sidebar-item a {
+  color: inherit !important;
+}
+
+.admin-sidebar [data-sidebar="group-label"] {
+  color: #3157A7 !important;
+  font-weight: 600 !important;
+}
+
+.admin-panel .admin-sidebar {
+  background: linear-gradient(180deg, var(--admin-dark-blue) 0%, var(--admin-medium-blue) 100%);
+  color: white;
+  box-shadow: 2px 0 10px rgba(var(--admin-dark-blue-rgb), 0.2);
+}
+
+.admin-panel .admin-sidebar-item {
+  color: rgba(255, 255, 255, 0.9);
+  transition: all 0.3s ease;
+  border-radius: 6px;
+  margin: 2px 0;
+}
+
+.admin-panel .admin-sidebar-item:hover,
+.admin-panel .admin-sidebar-item.active {
+  background: rgba(255, 255, 255, 0.15);
+  color: white;
+  backdrop-filter: blur(10px);
+}
+
+.admin-panel .admin-header {
+  background: rgba(255, 255, 255, 0.95);
+  border-bottom: 2px solid var(--admin-light-blue);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 2px 8px rgba(var(--admin-light-blue-rgb), 0.1);
+}
+
+/* Table Styles with Alternating Colors */
+.admin-panel .admin-table {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(var(--admin-light-blue-rgb), 0.2);
+  border: 1px solid rgba(var(--admin-light-blue-rgb), 0.3);
+}
+
+.admin-panel .admin-table thead {
+  background: linear-gradient(135deg, var(--admin-dark-blue) 0%, var(--admin-medium-blue) 100%);
+  color: white;
+}
+
+.admin-panel .admin-table thead th {
+  font-weight: 600;
+  letter-spacing: 0.025em;
+}
+
+.admin-panel .admin-table tbody tr:nth-child(odd) {
+  background: rgba(var(--admin-light-blue-rgb), 0.12);
+}
+
+.admin-panel .admin-table tbody tr:nth-child(even) {
+  background: white;
+}
+
+.admin-panel .admin-table tbody tr:hover {
+  background: rgba(var(--admin-medium-blue-rgb), 0.15);
+  transform: scale(1.001);
+  transition: all 0.2s ease;
+}
+
+.admin-panel .admin-table td {
+  border-bottom: 1px solid rgba(var(--admin-light-blue-rgb), 0.2);
+  transition: all 0.2s ease;
+}
+
+.admin-panel .admin-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Loading spinner for admin */
+.admin-panel .admin-loading {
+  border-color: var(--admin-medium-blue);
+}
+
+/* Form section styling */
+.admin-panel .admin-form-section {
+  background: rgba(var(--admin-very-light-blue-rgb), 0.08);
+  border: 1px solid rgba(var(--admin-light-blue-rgb), 0.2);
+  border-radius: 8px;
+  padding: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+/* Multi-input styling for admin */
+.admin-panel .admin-multi-input {
+  background: rgba(var(--admin-very-light-blue-rgb), 0.3);
+  border: 1px solid rgba(var(--admin-light-blue-rgb), 0.4);
+  border-radius: 6px;
+}
+
+.admin-panel .admin-multi-input-tag {
+  background: var(--admin-light-blue);
+  color: white;
+  border-radius: 4px;
+  padding: 0.25rem 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Additional utility classes for the new color scheme */
+.text-primary-blue {
+  color: #3157A7;
+}
+
+.text-secondary-navy {
+  color: #011F5B;
+}
+
+.text-accent-orange {
+  color: #E65125;
+}
+
+.bg-primary-blue {
+  background-color: #3157A7;
+}
+
+.bg-secondary-navy {
+  background-color: #011F5B;
+}
+
+.bg-accent-orange {
+  background-color: #E65125;
+}
+
+.border-primary-blue {
+  border-color: #3157A7;
+}
+
+.border-secondary-navy {
+  border-color: #011F5B;
+}
+
+.border-accent-orange {
+  border-color: #E65125;
+}
+
+/* Gradient utilities */
+.bg-gradient-primary {
+  background: linear-gradient(135deg, #3157A7 0%, #011F5B 100%);
+}
+
+.bg-gradient-secondary {
+  background: linear-gradient(135deg, #011F5B 0%, #3157A7 100%);
+}
+
+.bg-gradient-accent {
+  background: linear-gradient(135deg, #E65125 0%, #3157A7 100%);
+}
+
+/* Button variants */
+.btn-primary-new {
+  background: #011F5B;
+  color: white;
+  border: none;
+  transition: all 0.3s ease;
+}
+
+.btn-primary-new:hover {
+  background: #011F5B;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(1, 31, 91, 0.3);
+}
+
+.btn-secondary-new {
+  background: #011F5B;
+  color: white;
+  border: none;
+  transition: all 0.3s ease;
+}
+
+.btn-secondary-new:hover {
+  background: #011F5B;
+  /* transform: translateY(-1px); */
+}
+
+.btn-accent-new {
+  background: #E65125;
+  color: white;
+  border: none;
+  transition: all 0.3s ease;
+}
+
+.btn-accent-new:hover {
+  background: #d4441a;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(230, 81, 37, 0.3);
+}
+
+.btn-hover:hover{
+  box-shadow: 0px 4px 24px rgba(0, 153, 255, 0.4), 0px 8px 32px rgba(92, 127, 255, 0.3), 0px 12px 40px rgba(133, 117, 255, 0.2);
+}
+
+/* Atmospheric Gradient Animation - Ultra-Subtle & Calm */
+@keyframes atmosphericTransition {
+  0% {
+    background: 
+      radial-gradient(ellipse 95vw 110vh at top center, 
+        rgba(140, 69, 255, 0.35) 0%,
+        rgba(140, 69, 255, 0.25) 25%, 
+        rgba(140, 69, 255, 0.15) 50%, 
+        rgba(255, 255, 255, 0.3) 75%, 
+        rgba(255, 255, 255, 1) 100%
+      ),
+      linear-gradient(180deg, 
+        rgba(140, 69, 255, 0.025) 0%, 
+        rgba(255, 255, 255, 1) 100%
+      );
+  }
+  16.67% {
+    background: 
+      radial-gradient(ellipse 95vw 110vh at top center, 
+        rgba(135, 80, 245, 0.36) 0%,
+        rgba(135, 80, 245, 0.26) 25%, 
+        rgba(135, 80, 245, 0.16) 50%, 
+        rgba(255, 255, 255, 0.3) 75%, 
+        rgba(255, 255, 255, 1) 100%
+      ),
+      linear-gradient(180deg, 
+        rgba(135, 80, 245, 0.026) 0%, 
+        rgba(255, 255, 255, 1) 100%
+      );
+  }
+  33.33% {
+    background: 
+      radial-gradient(ellipse 95vw 110vh at top center, 
+        rgba(120, 100, 220, 0.37) 0%,
+        rgba(120, 100, 220, 0.27) 25%, 
+        rgba(120, 100, 220, 0.17) 50%, 
+        rgba(255, 255, 255, 0.3) 75%, 
+        rgba(255, 255, 255, 1) 100%
+      ),
+      linear-gradient(180deg, 
+        rgba(120, 100, 220, 0.027) 0%, 
+        rgba(255, 255, 255, 1) 100%
+      );
+  }
+  50% {
+    background: 
+      radial-gradient(ellipse 95vw 110vh at top center, 
+        rgba(100, 130, 200, 0.38) 0%,
+        rgba(100, 130, 200, 0.28) 25%, 
+        rgba(100, 130, 200, 0.18) 50%, 
+        rgba(255, 255, 255, 0.3) 75%, 
+        rgba(255, 255, 255, 1) 100%
+      ),
+      linear-gradient(180deg, 
+        rgba(100, 130, 200, 0.028) 0%, 
+        rgba(255, 255, 255, 1) 100%
+      );
+  }
+  66.67% {
+    background: 
+      radial-gradient(ellipse 95vw 110vh at top center, 
+        rgba(85, 150, 180, 0.37) 0%,
+        rgba(85, 150, 180, 0.27) 25%, 
+        rgba(85, 150, 180, 0.17) 50%, 
+        rgba(255, 255, 255, 0.3) 75%, 
+        rgba(255, 255, 255, 1) 100%
+      ),
+      linear-gradient(180deg, 
+        rgba(85, 150, 180, 0.027) 0%, 
+        rgba(255, 255, 255, 1) 100%
+      );
+  }
+  83.33% {
+    background: 
+      radial-gradient(ellipse 95vw 110vh at top center, 
+        rgba(110, 110, 210, 0.36) 0%,
+        rgba(110, 110, 210, 0.26) 25%, 
+        rgba(110, 110, 210, 0.16) 50%, 
+        rgba(255, 255, 255, 0.3) 75%, 
+        rgba(255, 255, 255, 1) 100%
+      ),
+      linear-gradient(180deg, 
+        rgba(110, 110, 210, 0.026) 0%, 
+        rgba(255, 255, 255, 1) 100%
+      );
+  }
+  100% {
+    background: 
+      radial-gradient(ellipse 95vw 110vh at top center, 
+        rgba(140, 69, 255, 0.35) 0%,
+        rgba(140, 69, 255, 0.25) 25%, 
+        rgba(140, 69, 255, 0.15) 50%, 
+        rgba(255, 255, 255, 0.3) 75%, 
+        rgba(255, 255, 255, 1) 100%
+      ),
+      linear-gradient(180deg, 
+        rgba(140, 69, 255, 0.025) 0%, 
+        rgba(255, 255, 255, 1) 100%
+      );
+  }
+}
+
+.gradient-animate {
+  animation: atmosphericTransition 30s ease infinite;
+}
+
+.gradient-to-sky {
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 1) 0%,
+    rgba(224, 242, 254) 50%
+  );
+}
